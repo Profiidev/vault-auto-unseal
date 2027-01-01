@@ -6,7 +6,7 @@ ARG TARGET=${RUST_ARCH}-unknown-linux-gnu
 ARG RUSTFLAGS="-C target-feature=+crt-static"
 ARG BIN=vault-auto-unseal
 
-FROM ghcr.io/profiidev/images/rust-gnu-builder:main@sha256:5e71dc6dc6f1263f670e506e5a1231d6069acce53c9859b98d9dc3fe2e8d4f2c AS planner
+FROM ghcr.io/profiidev/images/rust-gnu-builder:main@sha256:fc04f237b18aabaa4956f77cb70ea6f9adc6fb9f3e8df6370312fc399d07a1d3 AS planner
 
 ARG BIN
 
@@ -14,7 +14,7 @@ COPY ./Cargo.toml ./Cargo.lock ./
 
 RUN cargo chef prepare --recipe-path recipe.json --bin $BIN
 
-FROM ghcr.io/profiidev/images/rust-gnu-builder:main@sha256:5e71dc6dc6f1263f670e506e5a1231d6069acce53c9859b98d9dc3fe2e8d4f2c AS builder
+FROM ghcr.io/profiidev/images/rust-gnu-builder:main@sha256:fc04f237b18aabaa4956f77cb70ea6f9adc6fb9f3e8df6370312fc399d07a1d3 AS builder
 
 ARG BIN
 ARG TARGET
